@@ -1,0 +1,40 @@
+__include: monkey_pinyin.schema:/
+schema:
+  schema_id: monkey_flypy
+  name: Monkey 小鹤双拼
+  version: "0.3.0"
+  dependencies: [monkey_english, monkey_mixed]
+__patch:
+  translator/prism: monkey_flypy
+  translator/preedit_format: []
+  speller/algebra:
+    - erase/^xx$/
+    - derive/^([jqxy])u$/$1v/
+    - xform/^zh/V/
+    - xform/^ch/I/
+    - xform/^sh/U/
+    - derive/^([aeo][ionu])$/$1$1/
+    - xform/^([aeo])(ng)?$/$1$1$2/
+    - xform/^(.)(iu)$/$1Q/
+    - xform/^(.)(uan)$/$1R/
+    - xform/^(.)([uv]e)$/$1T/
+    - xform/^(.)(uo)$/$1O/
+    - xform/^(.)(i?ong)$/$1S/
+    - xform/^(.)(en)$/$1F/
+    - xform/^(.)(eng)$/$1G/
+    - xform/^(.)(ang)$/$1H/
+    - xform/^(.)(an)$/$1J/
+    - xform/^(.)(ian)$/$1M/
+    - xform/^(.)(ui)$/$1V/
+    - xform/^(.)(ei)$/$1W/
+    - xform/^(.)(un)$/$1Y/
+    - xform/^(.)(ie)$/$1P/
+    - xform/^(.)(ing|uai)$/$1K/
+    - xform/^(.)(ai)$/$1D/
+    - xform/^(.)([iu]ang)$/$1L/
+    - xform/^(.)(ou)$/$1Z/
+    - xform/^(.)([iu]a)$/$1X/
+    - xform/^(.)(iao)$/$1N/
+    - xform/^(.)(ao)$/$1C/
+    - xform/^(.)(in)$/$1B/
+    - xlit/ABCDEFGHIJKLMNOPQRSTUVWXYZ/abcdefghijklmnopqrstuvwxyz/

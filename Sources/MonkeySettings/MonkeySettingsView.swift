@@ -338,7 +338,7 @@ private struct StartPane: View {
         .background(SettingsPalette.midnight, in: RoundedRectangle(cornerRadius: 18))
 
         HStack(spacing: 12) {
-            FeatureTile(symbol: "keyboard", title: "中文输入", detail: "全拼 · 简拼 · 本机学习", action: onTyping)
+            FeatureTile(symbol: "keyboard", title: "中文输入", detail: "全拼 · 简拼 · 双拼", action: onTyping)
             FeatureTile(symbol: "character.bubble", title: "中译英", detail: "中文草稿 · 英文预览", action: onTryTranslation)
         }
         SettingsCard("中译英，三步就好") {
@@ -428,12 +428,24 @@ private struct PreferenceToggle: View {
 
 @MainActor
 private struct TypingPane: View {
+    @AppStorage(TypingPreferences.schemeKey, store: TypingPreferences.defaults) private var scheme = PinyinScheme.full
     @AppStorage("typing.automaticEnglish", store: TypingPreferences.defaults) private var automaticEnglish = true
     @AppStorage("typing.horizontalCandidates", store: TypingPreferences.defaults) private var horizontalCandidates = true
     @AppStorage("typing.englishSpaceInsertsSpace", store: TypingPreferences.defaults) private var englishSpaceInsertsSpace = true
     @State private var folderMessage: String?
 
     var body: some View {
+        SettingsCard("中文输入方案") {
+            Picker("拼音方案", selection: $scheme) {
+                ForEach(PinyinScheme.allCases, id: \.self) { option in
+                    Text(option.title).tag(option)
+                }
+            }
+            .pickerStyle(.menu)
+            NoteLine(text: scheme == .microsoft || scheme == .sogou
+                ? "分号键输入 ing，例如 bzj; → 北京。当前输入结束后生效。"
+                : "当前输入结束后生效，各方案共用本机词库。")
+        }
         SettingsCard("候选与混输") {
             PreferenceToggle(title: "识别常见英文产品词", detail: "例如 macOS、GitHub。其他拼音或英文仍可按 Return 原样输入。", symbol: "textformat.abc", isOn: $automaticEnglish)
             Divider().overlay(SettingsPalette.line)

@@ -1,6 +1,10 @@
-config_version: "0.2.0"
+config_version: "0.3.0"
 schema_list:
   - schema: monkey_pinyin
+  - schema: monkey_flypy
+  - schema: monkey_ziranma
+  - schema: monkey_sogou
+  - schema: monkey_mspy
 menu:
   page_size: 7
 switcher:

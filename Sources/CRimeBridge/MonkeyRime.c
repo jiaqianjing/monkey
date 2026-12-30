@@ -75,13 +75,17 @@ uintptr_t monkey_rime_create_session(void) {
   if (!owners) return 0;
   RimeSessionId session = api->create_session();
   if (!session) return 0;
-  if (!api->select_schema(session, "monkey_pinyin")) {
+  if (!monkey_rime_set_schema(session, "monkey_pinyin")) {
     api->destroy_session(session);
     return 0;
   }
+  return session;
+}
+int monkey_rime_set_schema(uintptr_t session, const char *schema) {
+  if (!owners || !session || !api->select_schema(session, schema)) return 0;
   api->set_option(session, "ascii_mode", 0);
   api->set_option(session, "ascii_punct", 0);
-  return session;
+  return 1;
 }
 void monkey_rime_destroy_session(uintptr_t session) {
   if (owners && session) api->destroy_session(session);

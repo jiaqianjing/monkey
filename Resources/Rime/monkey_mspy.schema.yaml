@@ -1,0 +1,11 @@
+__include: monkey_sogou.schema:/
+schema:
+  schema_id: monkey_mspy
+  name: Monkey 微软双拼
+  version: "0.3.0"
+  dependencies: [monkey_english, monkey_mixed]
+__patch:
+  translator/prism: monkey_mspy
+  # Microsoft also accepts V for üe.
+  speller/algebra/+:
+    - derive/^([jqxynl])t$/$1v/

@@ -16,6 +16,40 @@ final class CompositionSessionTests: XCTestCase {
         try body(CompositionSession(session: native))
     }
 
+    func testDoublePinyinLayoutsAndSwitching() async throws {
+        try await MainActor.run {
+            try withSession { session in
+                for (scheme, hello, beijing, doublePinyin, peace, daughter) in [
+                    (PinyinScheme.flypy, "nihc", "bwjk", "ulpb", "pkan", "nver"),
+                    (.ziranma, "nihk", "bzjy", "udpn", "pyan", "nver"),
+                    (.microsoft, "nihk", "bzj;", "udpn", "p;oj", "nyor"),
+                    (.sogou, "nihk", "bzj;", "udpn", "p;oj", "nyor")
+                ] {
+                    XCTAssertTrue(session.applySchemeWhenIdle(scheme))
+                    for (code, word) in [(hello, "你好"), (beijing, "北京"), (doublePinyin, "双拼"),
+                                         (peace, "平安"), (daughter, "女儿"), ("vswufj", "中午饭")] {
+                        XCTAssertEqual(type(code, into: session), "", scheme.title)
+                        let choices = session.snapshot().candidates
+                        XCTAssertTrue(choices.contains(word), "\(scheme.title) \(code) \(choices)")
+                        session.clear()
+                    }
+                    if scheme == .microsoft || scheme == .sogou {
+                        XCTAssertEqual(type("xvxi", into: session), "")
+                        XCTAssertEqual(session.snapshot().candidates.contains("学习"), scheme == .microsoft)
+                        session.clear()
+                    }
+                    XCTAssertEqual(type(";", into: session), "；")
+                    XCTAssertEqual(type(hello, into: session), "")
+                    XCTAssertTrue(session.applySchemeWhenIdle(.full))
+                    XCTAssertEqual(type(" ", into: session), "你好")
+                    XCTAssertEqual(type("macOS ", into: session), "macOS ")
+                    XCTAssertTrue(session.applySchemeWhenIdle(.full))
+                    XCTAssertEqual(type("nihao ", into: session), "你好")
+                }
+            }
+        }
+    }
+
     func testStructuredTokensPreserveOriginalCharactersAndReturnDoesNotAddNewline() async throws {
         try await MainActor.run {
             try withSession { session in

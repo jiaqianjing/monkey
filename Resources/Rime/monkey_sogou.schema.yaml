@@ -1,0 +1,43 @@
+__include: monkey_pinyin.schema:/
+schema:
+  schema_id: monkey_sogou
+  name: Monkey 搜狗双拼
+  version: "0.3.0"
+  dependencies: [monkey_english, monkey_mixed]
+__patch:
+  translator/prism: monkey_sogou
+  speller/alphabet: abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ;
+  speller/initials: abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+  translator/preedit_format: []
+  speller/algebra:
+    - erase/^xx$/
+    - derive/^([jqxy])u$/$1v/
+    - xform/^zh/V/
+    - xform/^ch/I/
+    - xform/^sh/U/
+    - derive/^([aeo].*)$/O$1/
+    - xform/^([aeo])/$1$1/
+    - xform/^(.)(iu)$/$1Q/
+    - xform/^(.)(er|uan)$/$1R/
+    - xform/^(.)([uv]e)$/$1T/
+    - xform/^(.)(uo)$/$1O/
+    - xform/^(.)(i?ong)$/$1S/
+    - xform/^(.)(en)$/$1F/
+    - xform/^(.)(eng)$/$1G/
+    - xform/^(.)(ang)$/$1H/
+    - xform/^(.)(an)$/$1J/
+    - xform/^(.)(ian)$/$1M/
+    - xform/^(.)(ui)$/$1V/
+    - xform/^(.)([iu]a)$/$1W/
+    - xform/^(.)(v|uai)$/$1Y/
+    - xform/^(.)(un)$/$1P/
+    - xform/^(.)([iu]ang)$/$1D/
+    - xform/^(.)(iao)$/$1C/
+    - xform/^(.)(ao)$/$1K/
+    - xform/^(.)(ai)$/$1L/
+    - xform/^(.)(ei)$/$1Z/
+    - xform/^(.)(ie)$/$1X/
+    - xform/^(.)(ou)$/$1B/
+    - xform/^(.)(in)$/$1N/
+    - xform/^(.)(ing)$/$1;/
+    - xlit/ABCDEFGHIJKLMNOPQRSTUVWXYZ/abcdefghijklmnopqrstuvwxyz/

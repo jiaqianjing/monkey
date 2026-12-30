@@ -1,5 +1,6 @@
 import CRimeBridge
 import Foundation
+import MonkeyCore
 
 public enum PinyinEngineError: LocalizedError {
     case libraryMissing
@@ -90,6 +91,13 @@ public final class PinyinSession {
     // Retaining the engine guarantees that Rime outlives every session.
     private let engine: PinyinEngine
     private var identifier: UInt
+    private(set) var scheme: PinyinScheme = .full
+
+    func selectScheme(_ value: PinyinScheme) -> Bool {
+        guard monkey_rime_set_schema(identifier, value.rawValue) != 0 else { return false }
+        scheme = value
+        return true
+    }
 
     fileprivate init(engine: PinyinEngine, identifier: UInt) {
         self.engine = engine

@@ -7,6 +7,8 @@ cd "$ROOT"
 
 if [[ ! -d Vendor/Rime/lib ]] || ! compgen -G 'Vendor/Rime/lib/*.dylib' >/dev/null; then
     "$ROOT/scripts/bootstrap-rime.sh"
+else
+    "$ROOT/scripts/compile-rime.sh"
 fi
 [[ -d Resources/Rime ]] || { echo "Missing Resources/Rime. Run scripts/bootstrap-rime.sh." >&2; exit 1; }
 

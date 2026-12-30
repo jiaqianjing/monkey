@@ -110,7 +110,7 @@ final class MonkeyInputController: IMKInputController {
         }
         session.automaticEnglish = TypingPreferences.automaticEnglish
         session.englishSpaceInsertsSpace = TypingPreferences.englishSpaceInsertsSpace
-        message = nil
+        message = session.applySchemeWhenIdle(TypingPreferences.pinyinScheme) ? nil : "无法切换拼音方案，已保留当前方案"
         let before = session.snapshot()
         panelSuppressed = false
         let returnKey = event.keyCode == 36 || event.keyCode == 76

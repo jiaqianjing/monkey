@@ -16,8 +16,6 @@ import pathlib
 import re
 import subprocess
 import tarfile
-import tempfile
-import time
 
 root = pathlib.Path(os.environ['MONKEY_ROOT'])
 vendor = root / 'Vendor/Rime'
@@ -156,26 +154,5 @@ dictionary_manifest.append({'file': 'cn_dicts/monkey_mixed_terms.dict.yaml',
 dictionary_manifest_path.write_text(json.dumps(dictionary_manifest, indent=2) + '\n')
 print(f'English / mixed vocabulary: {len(entries)} entries.')
 
-# Compile the large, shared dictionary at build time. The bundle includes this
-# generated directory, so first use only creates the small per-user config.
-staging = shared / 'build'
-staging.mkdir(exist_ok=True)
-environment = os.environ.copy()
-environment['DYLD_LIBRARY_PATH'] = str(libdir)
-started = time.monotonic()
-print('Preparing the bundled pinyin dictionary...')
-with tempfile.TemporaryDirectory(prefix='monkey-rime-build-') as temporary:
-    log = vendor / 'dictionary-build.log'
-    with log.open('w') as output:
-        result = subprocess.run([str(deployer), '--build', temporary, str(shared), str(staging)],
-                                env=environment, stdout=output, stderr=subprocess.STDOUT)
-    if result.returncode:
-        print(log.read_text()[-12000:])
-        raise SystemExit('Dictionary deployment failed; see Vendor/Rime/dictionary-build.log.')
-required = ['monkey_pinyin.table.bin', 'monkey_pinyin.prism.bin', 'monkey_pinyin.schema.yaml',
-            'monkey_english.table.bin', 'monkey_english.prism.bin',
-            'monkey_mixed.table.bin', 'monkey_mixed.prism.bin', 'default.yaml']
-if not all((staging / item).exists() for item in required):
-    raise SystemExit('Dictionary deployment did not create all required files.')
-print(f'Bundled dictionary ready in {time.monotonic() - started:.1f}s: {staging}')
 PY
+"$MONKEY_ROOT/scripts/compile-rime.sh"

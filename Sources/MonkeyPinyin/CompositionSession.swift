@@ -18,6 +18,15 @@ public final class CompositionSession {
 
     public init(session: PinyinSession) { pinyin = session }
 
+    /// Keep an active composition on its original layout until it finishes.
+    public func applySchemeWhenIdle(_ scheme: PinyinScheme) -> Bool {
+        guard scheme != pinyin.scheme else { return true }
+        let current = snapshot()
+        guard current.rawInput.isEmpty, current.preedit.isEmpty else { return true }
+        cachedSnapshot = nil
+        return pinyin.selectScheme(scheme)
+    }
+
     public func snapshot() -> PinyinSnapshot {
         if let cachedSnapshot { return cachedSnapshot }
         guard let literal else {
