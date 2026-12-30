@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "status": "verified",
+  "createdAt": "2026-12-30T15:50:50.202333+00:00",
+  "name": "Monkey-0.2.8-macos-arm64",
+  "version": "0.2.8",
+  "architecture": "arm64",
+  "identity": "Developer ID Application: Qianjing Jia (UBS9FUBNFR)",
+  "teamID": "UBS9FUBNFR",
+  "installerSourceSHA256": "a66768bfcbde1b121df877b4f15a1dca69314be7bda44f65f4a23b6e10ecf470",
+  "createDMG": false,
+  "localAssessmentOnly": true,
+  "cleanBrowserDownloadTested": false,
+  "authenticationMethod": "keychain-profile",
+  "updatedAt": "2026-12-30T15:53:08.838193+00:00",
+  "minimumMacOS": "13.0",
+  "stages": {
+    "payload": {
+      "signature": {
+        "teamID": "UBS9FUBNFR",
+        "identity": "Developer ID Application: Qianjing Jia (UBS9FUBNFR)",
+        "cdhash": "5eda33ff43181f53f9ad8425d873474bd17a898c",
+        "hardenedRuntime": true,
+        "secureTimestamp": true,
+        "validatedMachOCount": 2
+      },
+      "submissionSHA256": "7a0afad3b59b410424f11be6571f384dc3fe8b0ee66493e0c0e09d7c962c2ed4",
+      "submissionStarted": "2026-12-30T15:51:00.714529+00:00",
+      "submissionID": "afca9279-9e08-42d4-9299-d467e575a2e8",
+      "submitExitCode": 0,
+      "status": "Accepted",
+      "notaryWarningCount": 0,
+      "stapled": true,
+      "stapleValidated": true,
+      "gatekeeperAccepted": true,
+      "syspolicyCheck": true,
+      "verifiedAt": "2026-12-30T15:51:56.413139+00:00"
+    },
+    "installer": {
+      "signature": {
+        "teamID": "UBS9FUBNFR",
+        "identity": "Developer ID Application: Qianjing Jia (UBS9FUBNFR)",
+        "cdhash": "50680cff5a4eaa9b1720d6d5b48c4f73318659e8",
+        "hardenedRuntime": true,
+        "secureTimestamp": true,
+        "validatedMachOCount": 1
+      },
+      "submissionSHA256": "e6bb8328cbe504680b330a854c44cbf367a76ca7a1c56649936f9ec98ec35f91",
+      "submissionStarted": "2026-12-30T15:52:08.622323+00:00",
+      "submissionID": "836c578b-0a1a-4135-a2ef-1ded0ecba249",
+      "submitExitCode": 0,
+      "status": "Accepted",
+      "notaryWarningCount": 0,
+      "stapled": true,
+      "stapleValidated": true,
+      "gatekeeperAccepted": true,
+      "syspolicyCheck": true,
+      "verifiedAt": "2026-12-30T15:53:04.256135+00:00"
+    }
+  },
+  "artifacts": [
+    {
+      "name": "Monkey-0.2.8-macos-arm64-notarized.zip",
+      "size": 32310429,
+      "sha256": "9b9663563f7294e8620989aa4a5fd94aa1936dd39a2c4c93463cddb1c8235680"
+    }
+  ],
+  "zipRoundTripVerified": true,
+  "embeddedPayloadVerified": true,
+  "completedAt": "2026-12-30T15:53:08.837884+00:00"
+}

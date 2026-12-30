@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/jiaqianjing/monkey/releases/download/v0.2.7/Monkey-0.2.7-macos-arm64-notarized.zip">下载 macOS 版 ↗</a></strong>
+  <strong><a href="https://github.com/jiaqianjing/monkey/releases/download/v0.2.8/Monkey-0.2.8-macos-arm64-notarized.zip">下载 macOS 版 0.2.8 ↗</a></strong>
   &nbsp; · &nbsp; <a href="docs/install.md">安装指南</a>
   &nbsp; · &nbsp; <a href="https://github.com/jiaqianjing/monkey/releases">更新记录</a>
   &nbsp; · &nbsp; <a href="https://github.com/jiaqianjing/monkey/issues/new">反馈问题</a>
@@ -32,13 +32,25 @@
 
 | | Monkey 能做什么 |
 | :--- | :--- |
-| **熟悉的中文输入** | 基于 librime 与雾凇拼音，支持全拼、简拼、整句候选和本机用户词学习。 |
+| **熟悉的中文输入** | 基于 librime 与雾凇拼音，支持全拼、简拼、双拼、整句候选和本机用户词学习。 |
 | **照顾日常混输** | 常见错拼纠正、中英词与英文候选，保留网址、邮箱和小数的 ASCII 符号。 |
 | **在输入框里写英文** | 用中文组织表达，预览英文，再确认上屏。可连接 ChatGPT 账号，无需填写 API key；使用资格与额度以服务返回为准。 |
 
 <a id="quality"></a>
 
 试试 `nh` → 你好、`nihoa` → 你好、`upan` → U盘。混输时，先确认中文，再继续输入英文或数字。复杂同音选词与无分隔中英长串仍在打磨。[输入质量说明](docs/input-quality.md)
+
+### 双拼设置（0.2.8 起）
+
+在「设置 → 中文输入 → 拼音方案」中选择小鹤、自然码、微软或搜狗双拼。默认使用全拼（含简拼）。切换方案会保留正在输入的内容，从下一次输入开始生效。各方案共用本机词库。
+
+| 方案 | 你好 | 北京 | 双拼 |
+| --- | --- | --- | --- |
+| 小鹤 | `nihc` | `bwjk` | `ulpb` |
+| 自然码 | `nihk` | `bzjy` | `udpn` |
+| 微软、搜狗 | `nihk` | `bzj;` | `udpn` |
+
+微软和搜狗双拼用分号键输入 `ing`，没有正在输入的拼音时，单按分号仍会输入「；」。
 
 ## 看看实际界面
 
@@ -57,7 +69,7 @@
 
 适用于 **M 系列芯片的 Mac · macOS 13+**，安装包已通过 Apple 公证。
 
-1. [下载安装包](https://github.com/jiaqianjing/monkey/releases/download/v0.2.7/Monkey-0.2.7-macos-arm64-notarized.zip) 并解压。
+1. [下载安装包](https://github.com/jiaqianjing/monkey/releases/download/v0.2.8/Monkey-0.2.8-macos-arm64-notarized.zip) 并解压。
 2. 双击 **Monkey Installer.app**，点击 **安装**。
 3. 从菜单栏输入法菜单选择 **Monkey 拼音**，开始打字。
 
